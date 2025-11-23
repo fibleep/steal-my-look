@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steal My Look</title>
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+
+
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/tooltip.css">
+</head>
+
+<body>
+
+    <svg style="position: absolute; width: 0; height: 0;">
+        <defs>
+            <linearGradient id="swagGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#bc13fe" />
+                <stop offset="50%" style="stop-color:#00F3FF" />
+                <stop offset="100%" style="stop-color:#0aff0a" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <div id="product-tooltip" class="product-tooltip">
+        <div class="tooltip-title" id="tooltip-title">Product Name</div>
+        <div class="tooltip-info" id="tooltip-info">Click to inspect details...</div>
+    </div>
+
+    <div class="container">
+
+        <div class="left-panel">
+            <header>
+                <h1>Steal My Look</h1>
+            </header>
+
+
+            <div class="cyber-card image-panel">
+                <div class="upload-area" id="upload-area">
+                    <div class="upload-icon">📸</div>
+                    <p>DROP IMAGE OR CLICK</p>
+                </div>
+                <input type="file" id="file-input" accept="image/*" style="display: none;">
+
+
+                <div class="image-container" id="image-container" style="display: none;">
+                    <img id="preview-image" src="" alt="Preview">
+                    <div class="bounding-boxes" id="bounding-boxes"></div>
+
+
+                    <div class="swag-overlay" id="swag-overlay" style="display: none;">
+                        <div class="swag-meter-dramatic">
+                            <div class="swag-glitch-text" id="swag-glitch-text">STYLE METER</div>
+                            <div class="swag-score-container">
+                                <div class="swag-score-ring">
+                                    <svg viewBox="0 0 100 100">
+                                        <circle class="swag-ring-bg" cx="50" cy="50" r="45" />
+                                        <circle class="swag-ring-fill" id="swag-ring-fill" cx="50" cy="50" r="45" />
+                                    </svg>
+                                    <div class="swag-score-number" id="swag-score-number">0</div>
+                                </div>
+                            </div>
+                            <div class="swag-label-dramatic" id="swag-label">Analyzing...</div>
+                            <div class="swag-comment" id="swag-comment"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="analyze-section" style="display: none; margin-top: 12px; text-align: center;">
+                    <button class="btn btn-primary" id="analyze-btn">Analyze</button>
+                </div>
+
+
+                <div class="loading" id="loading" style="display: none; text-align: center; padding: 40px;">
+                    <div style="color: var(--neon-blue); font-family: var(--font-code);">Processing...</div>
+                </div>
+            </div>
+
+
+            <div class="results-section" id="results-section">
+
+            </div>
+        </div>
+
+
+        <div class="right-panel">
+
+            <div class="equipment-screen">
+                <h3 class="panel-title">Equipment</h3>
+                <div class="equipment-grid">
+                    <div class="equipment-slot slot-large" data-label="HEAD" id="slot-head"></div>
+                    <div class="equipment-slot slot-large" data-label="TORSO" id="slot-torso"></div>
+                    <div class="equipment-slot slot-large" data-label="LEGS" id="slot-legs"></div>
+                    <div class="equipment-slot slot-large" data-label="FEET" id="slot-feet"></div>
+                    <div class="equipment-slot slot-small" data-label="WATCH" id="slot-watch"></div>
+                    <div class="equipment-slot slot-small" data-label="BELT" id="slot-belt"></div>
+                    <div class="equipment-slot slot-small" data-label="BAG" id="slot-bag"></div>
+                    <div class="equipment-slot slot-small" data-label="ACC" id="slot-acc"></div>
+                </div>
+            </div>
+
+
+            <div class="chat-interface">
+                <div class="chat-header">
+                    <div class="merchant-avatar"></div>
+                    <div>
+                        <div style="font-weight: bold; font-size: 0.9rem;">Merchant</div>
+                        <div style="font-size: 0.7rem; color: var(--neon-green);">Online</div>
+                    </div>
+                </div>
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message merchant">
+                        Welcome. Upload an image to find similar items.
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" class="chat-input" id="chat-input" placeholder="Send message...">
+                    <button class="btn" id="send-btn" style="padding: 8px 16px;">></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="/static/js/app.js"></script>
+</body>
+
+</html>

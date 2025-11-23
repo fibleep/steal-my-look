@@ -1,0 +1,25 @@
+/* Tooltip */
+.product-tooltip {
+    position: fixed;
+    background: rgba(5, 5, 5, 0.95);
+    border: 1px solid var(--neon-blue);
+    padding: var(--space-md);
+    border-radius: 4px;
+    z-index: 1000;
+    pointer-events: none;
+    display: none;
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+    max-width: 300px;
+}
+
+.tooltip-title {
+    color: var(--neon-blue);
+    font-weight: bold;
+    margin-bottom: var(--space-xs);
+    font-family: var(--font-code);
+}
+
+.tooltip-info {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}

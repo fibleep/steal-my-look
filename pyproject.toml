@@ -1,0 +1,44 @@
+[project]
+name = "steal-my-look"
+version = "1.0.0"
+description = "AI-powered clothing recognition and shopping with Stripe ACP"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    # Web framework
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "python-multipart>=0.0.17",
+
+    # AI/ML
+    "google-genai>=0.3.0",
+    "torch>=2.5.0",
+    "torchvision>=0.20.0",
+    "transformers>=4.46.0",
+    "Pillow>=11.0.0",
+    "faiss-cpu>=1.9.0",
+
+    # Database
+    "sqlalchemy>=2.0.0",
+    "aiosqlite>=0.20.0",
+
+    # Stripe
+    "stripe>=11.0.0",
+
+    # Utilities
+    "python-dotenv>=1.0.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.6.0",
+    "numpy>=1.26.0",
+    "httpx>=0.28.0",
+]
+
+[project.scripts]
+seed = "app.db.seed:seed_database"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
